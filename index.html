@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ёлки СПб — маркетплейс ёлок с доставкой под Новый год</title>
+<meta name="description" content="Маркетплейс новогодних ёлок в Санкт-Петербурге: живые и искусственные ёлки, гирлянды и стойки с доставкой и установкой в выбранный слот. Декабрь 2026.">
+<style>
+:root{
+  --green:#0f2c21; --green-2:#1d5c43; --green-3:#27684b; --gold:#c79a3e; --gold-l:#e8c879;
+  --ink:#16211d; --mut:#5d6b65; --line:#e2e9e5; --bg:#f4f7f5; --card:#fff;
+  --ok:#1c7c4a; --warn:#a4551a; --danger:#a04545; --shadow:0 10px 30px rgba(15,44,33,.10);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-text-size-adjust:100%}
+img{max-width:100%}
+a{color:var(--green-2)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+h1,h2,h3{line-height:1.2;margin:0 0 .4em}
+h1{font-size:clamp(27px,4.6vw,42px);letter-spacing:-.5px}
+h2{font-size:clamp(20px,3vw,27px)}
+header.top{background:linear-gradient(150deg,#0d2519,#1d5c43 62%,#2b7352);color:#fff;padding:14px 0 30px}
+.bar{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:21px;color:#fff;text-decoration:none;letter-spacing:-.4px;display:flex;align-items:center;gap:9px}
+.logo span{font-size:24px}
+.nav{display:flex;gap:18px;flex-wrap:wrap;font-size:14px}
+.nav a{color:#d7e9e0;text-decoration:none}
+.nav a:hover{color:#fff;text-decoration:underline}
+.kicker{color:var(--gold-l);text-transform:uppercase;letter-spacing:2px;font-size:12px;font-weight:700;margin-bottom:10px}
+.lead{color:#dcebe3;max-width:64ch;margin:10px 0 0}
+.cta-row{display:flex;flex-wrap:wrap;gap:11px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 19px;border-radius:11px;text-decoration:none;font-weight:600;border:2px solid transparent;cursor:pointer;font:inherit;font-size:15px;background:none;color:inherit}
+.btn-gold{background:var(--gold);color:#20180a;border-color:var(--gold)}
+.btn-gold:hover{background:var(--gold-l)}
+.btn-ghost{border-color:rgba(255,255,255,.5);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.12)}
+.btn-solid{background:var(--green);color:#fff}
+.btn-solid:hover{background:var(--green-2)}
+.btn-line{border-color:var(--line);color:var(--ink);background:#fff}
+.btn-line:hover{border-color:var(--green-2);color:var(--green-2)}
+.btn-sm{padding:8px 14px;font-size:14px;border-radius:9px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:24px}
+.step{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);border-radius:13px;padding:13px 15px;font-size:14px;color:#e4f0ea}
+.step b{display:block;color:var(--gold-l);font-size:12px;letter-spacing:1px;text-transform:uppercase;margin-bottom:3px}
+main{padding:26px 0 60px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 348px;gap:22px;align-items:start}
+@media(max-width:980px){.layout{grid-template-columns:1fr}}
+.toolbar{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:#fff;border-radius:20px;padding:7px 14px;font-size:14px;cursor:pointer;font-family:inherit;color:var(--ink)}
+.chip.on{background:var(--green);border-color:var(--green);color:#fff;font-weight:600}
+.chip:hover{border-color:var(--green-2)}
+select,input,textarea{width:100%;padding:10px 12px;border:1px solid #c9d6d0;border-radius:10px;font:inherit;background:#fff;color:inherit}
+select:focus,input:focus,textarea:focus{outline:2px solid #9dc3b2;border-color:#7fae9c}
+.field{margin-bottom:12px}
+label,.glabel{display:block;font-size:13px;font-weight:600;margin:0 0 5px}
+.hint{font-size:12px;color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:15px;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .15s,transform .15s}
+.card:hover{box-shadow:var(--shadow);transform:translateY(-2px)}
+.thumb{height:132px;display:flex;align-items:center;justify-content:center;font-size:58px;position:relative;background:linear-gradient(160deg,#eef5f1,#ddeae2)}
+.thumb.artificial{background:linear-gradient(160deg,#f3f1ea,#e6e2d6)}
+.thumb.decor{background:linear-gradient(160deg,#fff6e2,#ffeec9)}
+.thumb.stand{background:linear-gradient(160deg,#eef1f5,#e2e8ef)}
+.badge{position:absolute;top:9px;left:9px;background:rgba(255,255,255,.92);border-radius:20px;padding:3px 10px;font-size:11px;font-weight:700;color:var(--green-2)}
+.badge.hot{background:var(--gold);color:#20180a}
+.cbody{padding:12px 13px 14px;display:flex;flex-direction:column;gap:5px;flex:1}
+.ctitle{font-weight:700;font-size:15px;line-height:1.3}
+.csup{font-size:12px;color:var(--mut)}
+.cnote{font-size:12px;color:var(--mut)}
+.cprice{font-size:21px;font-weight:800;color:var(--green);margin-top:auto}
+.cprice small{font-size:12px;font-weight:500;color:var(--mut)}
+.cadd{margin-top:9px}
+.emptypad{padding:40px;text-align:center;color:var(--mut);background:#fff;border:1px dashed var(--line);border-radius:14px}
+.cart{position:sticky;top:14px;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+.cart h2{font-size:18px;margin:0;padding:15px 16px 12px;border-bottom:1px solid var(--line)}
+.citems{max-height:280px;overflow:auto;padding:6px 16px}
+.citem{display:flex;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line)}
+.citem:last-child{border-bottom:none}
+.cemoji{font-size:22px;line-height:1.2}
+.cname{flex:1;font-size:14px}
+.cname small{display:block;color:var(--mut);font-size:12px}
+.cprice-s{font-weight:700;font-size:14px;white-space:nowrap}
+.cdel{background:none;border:none;color:var(--danger);cursor:pointer;font-size:18px;line-height:1;padding:0 2px}
+.cfoot{padding:13px 16px;border-top:1px solid var(--line);background:#fbfcfc}
+.srow{display:flex;justify-content:space-between;font-size:14px;padding:3px 0}
+.srow.total{font-weight:800;font-size:17px;border-top:1px solid var(--line);margin-top:7px;padding-top:9px;color:var(--green)}
+.srow.muted{color:var(--mut);font-size:13px}
+.badge-note{background:#fff8e6;border-left:4px solid var(--gold);padding:11px 13px;border-radius:8px;font-size:13px;margin-top:11px}
+.err{color:var(--danger);font-size:13px;margin-top:8px;display:none}
+.err.on{display:block}
+section.blk{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:20px}
+section.blk h2{margin-bottom:6px}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;background:#fff}
+.tbl th,.tbl td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+.tbl th{background:#eef3f0;font-weight:600}
+.pill{display:inline-block;background:#eef3f0;border-radius:20px;padding:3px 11px;font-size:12px;color:var(--green-2);font-weight:600;margin:0 5px 5px 0}
+.opt{display:flex;gap:9px;align-items:flex-start;border:1px solid var(--line);border-radius:11px;padding:10px 12px;cursor:pointer;background:#fff;margin-bottom:8px}
+.opt:has(input:checked){border-color:var(--green-2);background:#f2f8f5}
+.opt input{margin-top:3px;accent-color:var(--green-2);width:auto;flex:none}
+.opt .t{font-weight:600;display:block;font-size:14px}
+.opt .d{font-size:12px;color:var(--mut)}
+.slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:8px}
+.slot{border:1px solid var(--line);border-radius:9px;padding:9px 11px;font-size:14px;background:#fff;cursor:pointer;display:flex;gap:7px;align-items:center}
+.slot input{width:auto;accent-color:var(--green-2)}
+.slot.peak{border-color:var(--gold);background:#fffaf0}
+.slot.off{opacity:.45;cursor:not-allowed}
+.row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:0 13px}
+.res{background:#f2f8f5;border:1px solid #b9d8c8;border-radius:13px;padding:16px;margin-top:15px;display:none}
+.res.on{display:block}
+pre.msg{white-space:pre-wrap;word-break:break-word;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;font-size:13px;max-height:250px;overflow:auto}
+footer{background:var(--green);color:#cfe3d9;padding:26px 0;font-size:14px}
+footer a{color:var(--gold-l)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 20px;border-radius:11px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:60}
+.toast.on{opacity:.96}
+.modal{position:fixed;inset:0;background:rgba(10,25,19,.55);display:none;align-items:flex-start;justify-content:center;padding:24px 12px;overflow:auto;z-index:50}
+.modal.on{display:flex}
+.mbox{background:#fff;border-radius:16px;max-width:560px;width:100%;padding:20px}
+.mhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.mhead h3{margin:0}
+.x{background:none;border:none;font-size:24px;cursor:pointer;line-height:1;color:var(--mut)}
+@media(max-width:520px){.grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.thumb{height:104px;font-size:44px}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="bar">
+      <a class="logo" href="#top"><span>🎄</span>Ёлки&nbsp;СПб</a>
+      <nav class="nav">
+        <a href="#catalog">Каталог</a>
+        <a href="#how">Как работает</a>
+        <a href="#slots">Слоты</a>
+        <a href="#zones">Районы и цены</a>
+        <a href="#faq">Вопросы</a>
+      </nav>
+      <div style="margin-left:auto;display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn btn-ghost btn-sm" id="hdrVk" href="#" target="_blank" rel="noopener">ВКонтакте</a>
+        <a class="btn btn-gold btn-sm" id="hdrMax" href="#" target="_blank" rel="noopener">MAX</a>
+      </div>
+    </div>
+    <div style="margin-top:22px">
+      <div class="kicker">Санкт-Петербург · декабрь 2026</div>
+      <h1>Ёлки, гирлянды и стойки — с доставкой и установкой</h1>
+      <p class="lead">Маркетплейс новогодних ёлок: выбираете ёлку и позиции, мы привозим, ставим и убираем после праздников. Цена считается сразу в корзине, оплата — предоплата 50 % в мессенджере.</p>
+      <div class="cta-row">
+        <a class="btn btn-gold" href="#catalog">Открыть каталог</a>
+        <a class="btn btn-ghost" href="#slots">Свободные слоты</a>
+      </div>
+    </div>
+    <div class="steps">
+      <div class="step"><b>01 · Выбор</b>Ёлка, гирлянды, стойки — как в магазине</div>
+      <div class="step"><b>02 · Слот</b>Дата и трёхчасовой интервал, пик 15–28 декабря</div>
+      <div class="step"><b>03 · Доставка</b>Привозим, ставим, поднимаем в лифте</div>
+      <div class="step"><b>04 · Уборка</b>Демонтаж и вывоз в январе — пакет 3</div>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+    <div class="layout">
+      <div>
+        <div class="toolbar">
+          <div class="chips" id="cats"></div>
+          <div style="margin-left:auto;display:flex;gap:10px;flex-wrap:wrap">
+            <select id="sort" style="width:auto" aria-label="Сортировка">
+              <option value="pop">Сначала популярные</option>
+              <option value="cheap">Сначала дешевле</option>
+              <option value="exp">Сначала дороже</option>
+              <option value="height">По высоте</option>
+            </select>
+            <select id="hfilter" style="width:auto" aria-label="Высота ёлки">
+              <option value="0">Любая высота</option>
+              <option value="1">До 1,5 м</option>
+              <option value="1.8">До 1,8 м</option>
+              <option value="2">До 2 м</option>
+              <option value="2.5">До 2,5 м</option>
+              <option value="99">Любая</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="catalog" class="grid"></div>
+        <div id="catEmpty" class="emptypad" style="display:none">По этим фильтрам ничего нет. Попробуйте другую высоту или категорию.</div>
+
+        <section class="blk" id="how">
+          <h2>Как это работает</h2>
+          <p class="hint">Маркетплейс без онлайн-оплаты: вы собираете заказ, мы подтверждаем наличие и слот в мессенджере, вы вносите предоплату 50 %.</p>
+          <table class="tbl" style="margin-top:12px">
+            <thead><tr><th>Пакет</th><th>Что входит</th><th>Цена</th></tr></thead>
+            <tbody id="pkgTable"></tbody>
+          </table>
+        </section>
+
+        <section class="blk" id="slots">
+          <h2>Даты и слоты</h2>
+          <p class="hint">Заявки принимаем с 8 декабря. Слот — трёхчасовой. В пик слот 10:00–13:00 разбирается за 2–3 дня.</p>
+          <table class="tbl" style="margin-top:12px">
+            <thead><tr><th>Период</th><th>Даты</th><th>Слоты</th><th>Загрузка</th></tr></thead>
+            <tbody>
+              <tr><td>Старт продаж</td><td>8–14 декабря</td><td>10:00–13:00, 13:00–16:00, 16:00–19:00</td><td>2–4 заказа в день</td></tr>
+              <tr><td><b>Пик</b></td><td><b>15–28 декабря</b></td><td>10:00–13:00, 13:00–16:00, 16:00–19:00</td><td>до 5 заказов в день</td></tr>
+              <tr><td>Последние дни</td><td>29–31 декабря</td><td>только 10:00–16:00</td><td>2–3 заказа в день</td></tr>
+              <tr><td>Демонтаж и вывоз</td><td>2–15 января</td><td>по записи</td><td>по графику</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="blk" id="zones">
+          <h2>Районы и цены</h2>
+          <p class="hint">Доставка уже заложена в пакет. Доплата — только за дальние районы и КАД. Наценка в пик — 15 %.</p>
+          <table class="tbl" style="margin-top:12px">
+            <thead><tr><th>Зона</th><th>Районы</th><th>Пакет 1</th><th>Пакет 2</th><th>Пакет 3</th><th>Пакет 4 (B2B)</th></tr></thead>
+            <tbody id="zoneTable"></tbody>
+          </table>
+        </section>
+
+        <section class="blk" id="faq">
+          <h2>Частые вопросы</h2>
+          <details><summary>Что с самой ёлкой — она входит в цену?</summary>
+            <p>В каталоге ёлка — отдельная позиция с ценой поставщика. К ней добавляется наша комиссия 15 % за подбор и доставку и пакет услуги (доставка, установка, уборка). Если ёлку вы покупаете сами — просто не добавляйте её в корзину, и в комментарии укажите, что она своя.</p></details>
+          <details style="margin-top:9px"><summary>Когда приедет ёлка?</summary>
+            <p>Вы выбираете дату и слот в корзине. В пик (15–28 декабря) утренний слот подтверждаем за 2–3 дня, точное время внутри слота — накануне в мессенджере.</p></details>
+          <details style="margin-top:9px"><summary>Что с деньгами — можно оплатить картой на сайте?</summary>
+            <p>Онлайн-оплаты нет. Предоплата 50 % в мессенджере (переводом по QR или наличными), остаток — после работы. Предоплата фиксирует слот, машину и ёлку.</p></details>
+          <details style="margin-top:9px"><summary>Что если ёлка не подошла?</summary>
+            <p>Предоплата возвращается полностью в течение 3 рабочих дней, если мы не можем принять заказ. На установку — гарантия 14 дней: приезжаем и переустанавливаем бесплатно.</p></details>
+          <details style="margin-top:9px"><summary>Работаете ли вы с офисами?</summary>
+            <p>Да, пакет 4 «Оформление офиса под ключ» — от 12 900 ₽: ёлка 1,8–2,1 м, гирлянда 10 м, монтаж, демонтаж и вывоз в январе, документы для бухгалтерии.</p></details>
+        </section>
+      </div>
+
+      <aside>
+        <div class="cart" id="cartBox">
+          <h2>Корзина</h2>
+          <div class="citems" id="cartItems"></div>
+          <div class="cfoot">
+            <div id="cartSum"></div>
+            <button class="btn btn-gold" id="toCheckout" style="width:100%;margin-top:11px" disabled>Оформить заказ</button>
+            <div class="badge-note">Оплата в мессенджере: предоплата 50 %, остаток после работы.</div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>Ёлки СПб</b> — доставка и установка ёлок в Санкт-Петербурге, декабрь 2026.</p>
+    <p id="footContacts"></p>
+    <p style="margin-bottom:0">Цены каталога — от поставщиков (проверены 08.12.2026) и могут измениться. Итоговую цену подтверждаем до предоплаты.</p>
+  </div>
+</footer>
+
+<div class="modal" id="modal">
+  <div class="mbox">
+    <div class="mhead"><h3>Оформление заказа</h3><button class="x" id="mClose" aria-label="Закрыть">&times;</button></div>
+    <div id="mBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+var TARIFFS = {"_comment": "ЕДИНЫЙ ИСТОЧНИК ПРАВДЫ ПО ТАРИФАМ. Источники: 01-ekonomika.md (экономика, потолок 4 заказа/день, маржа) и 03-prais-i-oferta.md (прайс, зоны, опции). Код не правит цены — только этот файл. Соответствие цен: docs/TARIFFS-README.md. Каналы связи: VK (основной) и MAX.", "meta": {"version": "2.0", "prepared": "2026-12-08", "sources": ["01-ekonomika.md", "03-prais-i-oferta.md"]}, "packages": [{"id": 1, "title": "Доставка", "price": 1200, "service_minutes": 70, "margin": 700, "b2b": false, "desc": "Привозим ёлку к двери в слот, помогаем распаковать и поставить"}, {"id": 2, "title": "Доставка + установка", "price": 2200, "service_minutes": 95, "margin": 1673, "b2b": false, "desc": "Доставка + стойка/крепление, проверка устойчивости, фото-отчёт"}, {"id": 3, "title": "Установка + уборка и вывоз", "price": 3900, "service_minutes": 155, "margin": 3250, "b2b": false, "desc": "Пакет 2 в декабре + демонтаж, уборка, вывоз в январе"}, {"id": 4, "title": "Оформление офиса под ключ (B2B)", "price": 12900, "service_minutes": 240, "margin": 8900, "b2b": true, "desc": "Ёлка 1,8-2,1 м, гирлянда 10 м, монтаж, демонтаж и вывоз, документы"}], "zones": [{"id": "center", "title": "Центр", "surcharge": 0, "per_km": 0, "districts": ["Адмиралтейский", "Василеостровский", "Петроградский", "Финский", "Калининский (центр)", "Центральный", "Московский (юг)", "Приморский (центр)"]}, {"id": "near", "title": "Ближние районы", "surcharge": 0, "per_km": 0, "districts": ["Приморский (север)", "Выборгский", "Калининский (север)", "Ленсмор", "Рыбацкое", "Лахта", "Невский", "Октябрьский", "Кировский", "Московский (север)", "Фрунзенский", "Красносельский", "Красногвардейский", "Пуговский", "Ломоносовский"]}, {"id": "far", "title": "Дальние районы (окраина)", "surcharge": 300, "per_km": 0, "districts": ["Кронштадт", "Лошаный остров", "Новоизмайловский", "Обухово"]}, {"id": "kad", "title": "За КАД", "surcharge": 500, "per_km": 45, "districts": ["Колпино", "Пушкин", "Петергоф", "Ленобласть"]}], "peak": {"from": "2026-12-15", "to": "2026-12-28", "percent": 15}, "min_check": 1200, "tree": {"commission_percent": 15, "note": "Допродажа «подобрать и привезти ёлку» = цена ёлки + 15 %"}, "height_surcharge": [{"up_to_m": 2, "percent": 0}, {"up_to_m": 2.5, "percent": 20}, {"up_to_m": 3, "percent": 40}], "options": [{"id": "lift", "title": "Подъём без лифта (3-5 этаж)", "price": 300}, {"id": "lift_high", "title": "Каждый этаж выше 5-го", "price": 100}, {"id": "light", "title": "Гирлянда 10 м с установкой", "price": 800}, {"id": "ball", "title": "Украшение шарами и мишурой", "price": 1200}, {"id": "urgent", "title": "Срочный выезд в день обращения", "price": 500}, {"id": "wait_hour", "title": "Дополнительный час ожидания", "price": 400}, {"id": "office_urgent", "title": "Срочное оформление офиса (\u003c7 дней)", "price": 7000}], "schedule": {"season_start": "2026-12-08", "season_end": "2026-12-31", "booking": {"from": "2026-12-15", "to": "2026-12-28"}, "slots": ["10:00-13:00", "13:00-16:00", "16:00-19:00"], "slot_overrides": {"2026-12-29": ["10:00-13:00", "13:00-16:00"], "2026-12-30": ["10:00-13:00", "13:00-16:00"], "2026-12-31": ["10:00-13:00", "13:00-16:00"]}, "limit_normal": 4, "limit_peak": 5, "dismantle_from": "2027-01-02", "dismantle_to": "2027-01-15"}, "channels": {"vk": {"enabled": true, "token": "", "group_id": "", "api_version": "5.199", "admin_user_id": "", "public_link": "https://vk.com/clubYOUR_GROUP_ID"}, "max": {"enabled": false, "token": "", "bot_username": "", "admin_chat_id": "", "public_link": "https://max.ru/YOUR_BOT"}}, "contacts": {"phone": "+79000000000", "email": "zakaz@example.ru", "vk": "https://vk.com/clubYOUR_GROUP_ID", "max": "https://max.ru/YOUR_BOT", "site": ""}, "files": {"csv_path": "06-tablitsa-uchyota.csv", "db_path": "data/elki26.db", "geocode_cache": "data/geocode_cache.json", "flow_state": "data/flow_state.json", "notifications_log": "data/notifications.log"}, "route": {"depot_address": "Санкт-Петербург, база (укажите свой адрес в config/tariffs.json)", "depot_lat": null, "depot_lon": null, "road_factor": 1.35, "avg_speed_kmh": 22, "load_minutes": 15, "travel_buffer_minutes": 20, "return_to_depot": true}, "geocode": {"user_agent": "elki26-bot/1.0 (local delivery bot; contact: local)", "min_interval_sec": 1, "timeout_sec": 20, "endpoint": "https://nominatim.openstreetmap.org/search"}};
+var CATALOG = {"_comment": "Каталог товаров витрины. Цены - из 02-postavshchiki.md (закупочные/розничные цены поставщиков, проверены 08.12.2026). tree=true: товар является ёлочной позицией, участвует в расчете 'цена ёлки + комиссия 15%' по config/tariffs.json.", "meta": {"version": "1.0", "prepared": "2026-12-08", "source": "02-postavshchiki.md"}, "categories": [{"id": "live", "title": "Живые ёлки", "emoji": "🌲"}, {"id": "artificial", "title": "Искусственные ёлки", "emoji": "✨"}, {"id": "decor", "title": "Гирлянды и декор", "emoji": "💡"}, {"id": "stand", "title": "Стойки и крепёж", "emoji": "🔩"}], "items": [{"id": "live-sosna-120-150", "cat": "live", "tree": true, "title": "Сосна, 1,2–1,5 м", "price": 1500, "height_m": 1.5, "supplier": "Оптовики ёлок, СПб (розница)", "note": "Свежая, в сетке"}, {"id": "live-sosna-150-180", "cat": "live", "tree": true, "title": "Сосна, 1,5–1,8 м", "price": 2000, "height_m": 1.8, "supplier": "Оптовики ёлок, СПб (розница)", "note": "Свежая, в сетке"}, {"id": "live-sosna-150-200", "cat": "live", "tree": true, "title": "Сосна, 1,5–2 м", "price": 2000, "height_m": 2, "supplier": "Оптовики ёлок, СПб (розница)", "note": "Классическая новогодняя сосна"}, {"id": "live-sosna-200-250", "cat": "live", "tree": true, "title": "Сосна, 2–2,5 м", "price": 2500, "height_m": 2.5, "supplier": "Оптовики ёлок, СПб (розница)", "note": "Влияет набег +20 % к доставке"}, {"id": "live-el-rus-125-150", "cat": "live", "tree": true, "title": "Русская ель, 1,25–1,5 м", "price": 3700, "height_m": 1.5, "supplier": "Ёлки.Биз, срезка", "note": "Склад в СПб, доставка от поставщика при заказе от 5 деревьев"}, {"id": "live-el-rus-150-175", "cat": "live", "tree": true, "title": "Русская ель, 1,5–1,75 м", "price": 4300, "height_m": 1.75, "supplier": "Ёлки.Биз, срезка", "note": "Склад в СПб"}, {"id": "live-el-rus-175-200", "cat": "live", "tree": true, "title": "Русская ель, 1,75–2 м", "price": 5200, "height_m": 2, "supplier": "Ёлки.Биз, срезка", "note": "Склад в СПб"}, {"id": "live-el-udm-125-150", "cat": "live", "tree": true, "title": "Удмуртская ель, 1,25–1,5 м", "price": 11400, "height_m": 1.5, "supplier": "Ёлки.Биз, срезка", "note": "Премиальная, нарядная хвоя"}, {"id": "live-datskaya-125-150", "cat": "live", "tree": true, "title": "Датская ёлка, 1,25–1,5 м", "price": 16400, "height_m": 1.5, "supplier": "Ёлки.Биз, срезка", "note": "Пышная, премиум-сегмент"}, {"id": "live-datskaya-150-175", "cat": "live", "tree": true, "title": "Датская ёлка, 1,5–1,75 м", "price": 19800, "height_m": 1.75, "supplier": "Ёлки.Биз, срезка", "note": "Пышная, премиум-сегмент"}, {"id": "live-kanada-100-125", "cat": "live", "tree": true, "title": "Канадская сосна, 1–1,25 м", "price": 13400, "height_m": 1.25, "supplier": "Ёлки.Биз, срезка", "note": "Мягкая длинная хвоя"}, {"id": "live-srez-sosna-125-150", "cat": "live", "tree": true, "title": "Сосна срезка, 1,25–1,5 м", "price": 4000, "height_m": 1.5, "supplier": "Ёлки.Биз, срезка", "note": "Компактная, аккуратная крона"}, {"id": "live-srez-sosna-175-200", "cat": "live", "tree": true, "title": "Сосна срезка, 1,75–2 м", "price": 5500, "height_m": 2, "supplier": "Ёлки.Биз, срезка", "note": "Компактная, аккуратная крона"}, {"id": "live-srez-sosna-200-225", "cat": "live", "tree": true, "title": "Сосна срезка, 2–2,25 м", "price": 6600, "height_m": 2.25, "supplier": "Ёлки.Биз, срезка", "note": "Компактная, аккуратная крона"}, {"id": "art-100", "cat": "artificial", "tree": true, "title": "Искусственная ёлка, 1 м", "price": 910, "height_m": 1, "supplier": "ЁЛКИ.Центр (опт)", "note": "Основа для офиса и квартиры"}, {"id": "art-150", "cat": "artificial", "tree": true, "title": "Искусственная ёлка, 1,5 м", "price": 1550, "height_m": 1.5, "supplier": "ЁЛКИ.Центр (опт)", "note": "ПВХ, 240 веток"}, {"id": "art-180", "cat": "artificial", "tree": true, "title": "Искусственная ёлка, 1,8 м", "price": 2450, "height_m": 1.8, "supplier": "ЁЛКИ.Центр (опт)", "note": "Основа пакета «Оформление офиса»"}, {"id": "art-210", "cat": "artificial", "tree": true, "title": "Искусственная ёлка, 2,1 м", "price": 4400, "height_m": 2.1, "supplier": "ЁЛКИ.Центр (опт)", "note": "Литые иголки"}, {"id": "art-270", "cat": "artificial", "tree": true, "title": "Искусственная ёлка, 2,7 м", "price": 8200, "height_m": 2.7, "supplier": "ЁЛКИ.Центр (опт)", "note": "Для просторных холлов"}, {"id": "art-apr-090", "cat": "artificial", "tree": true, "title": "Ёлка 90 см (розница)", "price": 1780, "height_m": 0.9, "supplier": "Апраксин двор, корп. 49", "note": "Забрать самому или доставим"}, {"id": "art-apr-150-lamp", "cat": "artificial", "tree": true, "title": "Ёлка 1,5 м с лампами", "price": 7300, "height_m": 1.5, "supplier": "Апраксин двор, корп. 49", "note": "С лампами в комплекте"}, {"id": "art-oregon-195", "cat": "artificial", "tree": true, "title": "Ёлка «Орегон», 1,95 м", "price": 7600, "height_m": 1.95, "supplier": "Трансконтиненталь", "note": "Премиум для отелей и офисов"}, {"id": "art-white-195", "cat": "artificial", "tree": true, "title": "Белая ёлка, 1,95 м", "price": 11750, "height_m": 1.95, "supplier": "Трансконтиненталь", "note": "Иридисцентная плёнка"}, {"id": "garland-10", "cat": "decor", "tree": false, "title": "Гирлянда LED 10 м (85 LED)", "price": 127, "height_m": null, "supplier": "Славелектро, опт", "note": "Поставим вместе с ёлкой"}, {"id": "garland-50", "cat": "decor", "tree": false, "title": "Гирлянда LED 50 м на катушке", "price": 825, "height_m": null, "supplier": "Славелектро, опт", "note": "Для офиса и большой ёлки"}, {"id": "clips", "cat": "decor", "tree": false, "title": "Клипсы самоклеящиеся для проводов", "price": 22, "height_m": null, "supplier": "Славелектро, опт", "note": "Для аккуратной прокладки гирлянд"}, {"id": "projector", "cat": "decor", "tree": false, "title": "Лазерный уличный проектор", "price": 921, "height_m": null, "supplier": "Славелектро, опт", "note": "Световое шоу на фасаде"}, {"id": "stand-piter-s", "cat": "stand", "tree": false, "title": "Стойка «Питер», малая", "price": 1400, "height_m": null, "supplier": "Ёлки.Биз, каталог подставок", "note": "Металл, устойчивая"}, {"id": "stand-piter-l", "cat": "stand", "tree": false, "title": "Стойка «Питер», большая", "price": 1900, "height_m": null, "supplier": "Ёлки.Биз, каталог подставок", "note": "Металл, устойчивая"}, {"id": "stand-easyfix", "cat": "stand", "tree": false, "title": "Стойка EasyFix", "price": 5300, "height_m": null, "supplier": "Ёлки.Биз, каталог подставок", "note": "Чёрный, золото, зелёный"}, {"id": "stand-cross-180", "cat": "stand", "tree": false, "title": "Крестовина для ёлки 180 см", "price": 4270, "height_m": null, "supplier": "Морозко-шоп", "note": "Дерево"}, {"id": "stand-metal", "cat": "stand", "tree": false, "title": "Подставка металлическая", "price": 500, "height_m": null, "supplier": "Мишкинёлки", "note": "Простая, под маленькую ёлку"}]};
+
+var VK_LINK = "https://vk.com/clubYOUR_GROUP_ID";
+var MAX_LINK = "https://max.ru/YOUR_BOT";
+var PHONE = "+79000000000";
+var EMAIL = "zakaz@example.ru";
+
+var CONTACTS = {"phone": "+79000000000", "email": "zakaz@example.ru", "vk": "https://vk.com/clubYOUR_GROUP_ID", "max": "https://max.ru/YOUR_BOT", "site": ""};
+document.getElementById("hdrVk").href = VK_LINK;
+document.getElementById("hdrMax").href = MAX_LINK;
+document.getElementById("footContacts").innerHTML =
+  "Телефон: <a href='tel:" + PHONE + "'>" + PHONE + "</a> · " +
+  "ВКонтакте: <a href='" + VK_LINK + "' target='_blank' rel='noopener'>сообщество</a> · " +
+  "MAX: <a href='" + MAX_LINK + "' target='_blank' rel='noopener'>бот</a> · " +
+  "Email: <a href='mailto:" + EMAIL + "'>" + EMAIL + "</a>";
+
+function money(v){ return (Math.round(v)).toLocaleString("ru-RU").replace(/\u00a0|\u202f/g, " "); }
+function rround(v){ var f = Math.floor(v), d = v - f; if (d > 0.5) return f + 1; if (d < 0.5) return f; return (f % 2 === 0) ? f : f + 1; }
+function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]; }); }
+function byId(id){ return document.getElementById(id); }
+
+var cart = [];          // {id, qty}
+var state = { cat: "all", pkg: 2, zone: "center", opt: {}, day: "", slot: "", height: null };
+
+/* ---------- каталог ---------- */
+function catsHTML(){
+  var html = '<button class="chip' + (state.cat === "all" ? " on" : "") + '" data-cat="all">Все</button>';
+  CATALOG.categories.forEach(function(c){
+    html += '<button class="chip' + (state.cat === c.id ? " on" : "") + '" data-cat="' + c.id + '">' + c.emoji + " " + esc(c.title) + "</button>";
+  });
+  byId("cats").innerHTML = html;
+  Array.prototype.forEach.call(byId("cats").querySelectorAll(".chip"), function(b){
+    b.addEventListener("click", function(){ state.cat = b.getAttribute("data-cat"); catsHTML(); renderCatalog(); });
+  });
+}
+
+function filtered(){
+  var maxH = parseFloat(byId("hfilter").value) || 0;
+  var list = CATALOG.items.filter(function(it){
+    if (state.cat !== "all" && it.cat !== state.cat) return false;
+    if (maxH > 0 && it.height_m && it.height_m > maxH) return false;
+    return true;
+  });
+  var sort = byId("sort").value;
+  list.sort(function(a,b){
+    if (sort === "cheap") return a.price - b.price;
+    if (sort === "exp") return b.price - a.price;
+    if (sort === "height") return (b.height_m||0) - (a.height_m||0);
+    return (b.tree?1:0) - (a.tree?1:0) || a.price - b.price;
+  });
+  return list;
+}
+
+function renderCatalog(){
+  var list = filtered();
+  byId("catEmpty").style.display = list.length ? "none" : "block";
+  var html = "";
+  list.forEach(function(it){
+    var cat = CATALOG.categories.filter(function(c){ return c.id === it.cat; })[0] || {emoji:"🎄"};
+    var hot = it.cat === "live" || it.id === "art-180";
+    html += '<div class="card">' +
+      '<div class="thumb ' + it.cat + '"><span class="badge' + (hot ? " hot" : "") + '">' + esc(cat.emoji + " " + cat.title) + "</span>" + cat.emoji + "</div>" +
+      '<div class="cbody">' +
+        '<div class="ctitle">' + esc(it.title) + "</div>" +
+        '<div class="csup">' + esc(it.supplier) + "</div>" +
+        (it.note ? '<div class="cnote">' + esc(it.note) + "</div>" : "") +
+        '<div class="cprice">' + money(it.price) + " ₽<small> за штуку</small></div>" +
+        '<button class="btn btn-line btn-sm cadd" data-add="' + it.id + '">В корзину</button>' +
+      "</div></div>";
+  });
+  byId("catalog").innerHTML = html;
+  Array.prototype.forEach.call(byId("catalog").querySelectorAll("[data-add]"), function(b){
+    b.addEventListener("click", function(){ addToCart(b.getAttribute("data-add")); });
+  });
+}
+
+/* ---------- корзина ---------- */
+function addToCart(id){
+  var found = null;
+  cart.forEach(function(x){ if (x.id === id) found = x; });
+  if (found) found.qty += 1;
+  else cart.push({ id: id, qty: 1 });
+  renderCart();
+  toast("Добавлено в корзину");
+}
+function setQty(id, q){
+  cart.forEach(function(x){ if (x.id === id) x.qty = q; });
+  cart = cart.filter(function(x){ return x.qty > 0; });
+  renderCart();
+}
+function cartRows(){
+  var rows = [];
+  cart.forEach(function(c){
+    var it = CATALOG.items.filter(function(i){ return i.id === c.id; })[0];
+    if (it) rows.push({ it: it, qty: c.qty });
+  });
+  return rows;
+}
+
+/* ---------- расчёт (логика 1:1 с common/pricing.py) ---------- */
+function calc(day){
+  var cfg = TARIFFS;
+  var pkg = cfg.packages.filter(function(p){ return p.id === state.pkg; })[0];
+  var zone = cfg.zones.filter(function(z){ return z.id === state.zone; })[0] || cfg.zones[0];
+  var rows = cartRows();
+  var lines = [];
+
+  var base = pkg.price;
+  var total = base;
+  lines.push({ t: "Пакет " + pkg.id + ": " + pkg.title, v: base });
+
+  var zoneAdd = zone.surcharge || 0;
+  if (zoneAdd){ total += zoneAdd; lines.push({ t: "Зона «" + zone.title + "»", v: zoneAdd }); }
+
+  // высота ёлки: ручной ввод приоритетнее максимума из корзины
+  var maxH = state.height ? parseFloat(state.height) : 0;
+  rows.forEach(function(r){ if (r.it.tree && r.it.height_m) maxH = Math.max(maxH, r.it.height_m); });
+  var hp = 0;
+  for (var i = 0; i < cfg.height_surcharge.length; i++){
+    var rule = cfg.height_surcharge[i];
+    if (maxH && maxH <= rule.up_to_m){ hp = rule.percent; break; }
+  }
+  if (hp){
+    var hAdd = rround(base * hp / 100);
+    total += hAdd;
+    lines.push({ t: "Ёлка выше 2 м (+" + hp + " %)", v: hAdd });
+  }
+
+  // доп. опции
+  var optsTotal = 0;
+  var optIds = Object.keys(state.opt).filter(function(k){ return state.opt[k]; });
+  optIds.forEach(function(oid){
+    var o = cfg.options.filter(function(x){ return x.id === oid; })[0];
+    if (o){ optsTotal += o.price; lines.push({ t: o.title, v: o.price }); }
+  });
+  if (optsTotal){ total += optsTotal; }
+
+  // товары из каталога: цена + комиссия 15 % за подбор и доставку
+  var treeTotal = 0, treeCom = 0;
+  rows.forEach(function(r){ treeTotal += r.it.price * r.qty; });
+  if (treeTotal){
+    treeCom = rround(treeTotal * cfg.tree.commission_percent / 100);
+    lines.push({ t: "Товары из каталога", v: treeTotal });
+    lines.push({ t: "Комиссия за подбор и доставку, " + cfg.tree.commission_percent + " %", v: treeCom });
+    total += treeTotal + treeCom;
+  }
+
+  // пиковая надбавка на сервисную часть
+  var peakPct = 0, peakAdd = 0;
+  if (day && isPeak(day)){
+    peakPct = cfg.peak.percent;
+    var service = total - treeTotal - treeCom;
+    peakAdd = rround(service * peakPct / 100);
+    total += peakAdd;
+    lines.push({ t: "Пиковая надбавка " + peakPct + " %", v: peakAdd });
+  }
+
+  var minApplied = false;
+  if (total < cfg.min_check){ total = cfg.min_check; minApplied = true; }
+
+  total = rround(total);
+  var prepay = rround(total * 0.5);
+  return { total: total, prepay: prepay, balance: total - prepay, lines: lines, pkg: pkg, zone: zone, tree: treeTotal, treeCom: treeCom, peak: peakAdd, minApplied: minApplied };
+}
+function isPeak(day){
+  return day >= TARIFFS.peak.from && day <= TARIFFS.peak.to;
+}
+
+function renderCart(){
+  var rows = cartRows();
+  var html = "";
+  if (!rows.length){
+    html = '<div class="hint" style="padding:14px 0">Пока пусто. Добавьте ёлку, гирлянду или стойку из каталога.</div>';
+  } else {
+    rows.forEach(function(r){
+      var cat = CATALOG.categories.filter(function(c){ return c.id === r.it.cat; })[0] || {emoji:"🎄"};
+      html += '<div class="citem">' +
+        '<div class="cemoji">' + cat.emoji + "</div>" +
+        '<div class="cname">' + esc(r.it.title) + "<small>" + esc(r.it.supplier) + "</small></div>" +
+        '<div style="display:flex;flex-direction:column;align-items:flex-end;gap:3px">' +
+          '<div class="cprice-s">' + money(r.it.price * r.qty) + " ₽</div>" +
+          '<div style="display:flex;gap:4px;align-items:center">' +
+            '<button class="btn btn-line btn-sm" data-min="' + r.it.id + '" style="padding:2px 8px">−</button>' +
+            '<span style="font-size:13px;min-width:16px;text-align:center">' + r.qty + "</span>" +
+            '<button class="btn btn-line btn-sm" data-plus="' + r.it.id + '" style="padding:2px 8px">+</button>' +
+          "</div>" +
+          '<button class="cdel" data-del="' + r.it.id + '" aria-label="Убрать">×</button>' +
+        "</div></div>";
+    });
+  }
+  byId("cartItems").innerHTML = html;
+
+  Array.prototype.forEach.call(byId("cartItems").querySelectorAll("[data-plus]"), function(b){
+    b.addEventListener("click", function(){ var id = b.getAttribute("data-plus"); var x = cart.filter(function(i){ return i.id === id; })[0]; setQty(id, x ? x.qty + 1 : 1); });
+  });
+  Array.prototype.forEach.call(byId("cartItems").querySelectorAll("[data-min]"), function(b){
+    b.addEventListener("click", function(){ var id = b.getAttribute("data-min"); var x = cart.filter(function(i){ return i.id === id; })[0]; setQty(id, x ? x.qty - 1 : 0); });
+  });
+  Array.prototype.forEach.call(byId("cartItems").querySelectorAll("[data-del]"), function(b){
+    b.addEventListener("click", function(){ setQty(b.getAttribute("data-del"), 0); });
+  });
+
+  var c = calc(state.day);
+  var sum = "";
+  if (c.lines.length){
+    c.lines.forEach(function(l){
+      sum += '<div class="srow muted"><span>' + esc(l.t) + "</span><span>" + money(l.v) + " ₽</span></div>";
+    });
+  }
+  sum += '<div class="srow total"><span>Итого</span><span>' + money(c.total) + " ₽</span></div>";
+  if (c.minApplied) sum += '<div class="srow muted"><span>Применён минимальный чек</span><span>' + money(TARIFFS.min_check) + " ₽</span></div>";
+  sum += '<div class="srow muted"><span>Предоплата 50 %</span><span>' + money(c.prepay) + " ₽</span></div>";
+  byId("cartSum").innerHTML = sum;
+  byId("toCheckout").disabled = !cartRows().length;
+}
+
+/* ---------- оформление ---------- */
+function dayList(){
+  var out = [];
+  var start = TARIFFS.schedule.season_start, end = TARIFFS.schedule.season_end;
+  var d = new Date(start + "T00:00:00"), e = new Date(end + "T00:00:00");
+  while (d <= e){
+    var iso = d.toISOString().slice(0,10);
+    out.push(iso);
+    d.setDate(d.getDate() + 1);
+  }
+  return out;
+}
+function monthName(iso){
+  var names = ["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"];
+  var p = iso.split("-");
+  return parseInt(p[2],10) + " " + names[parseInt(p[1],10)-1];
+}
+function slotsFor(iso){
+  if (TARIFFS.schedule.slot_overrides[iso]) return TARIFFS.schedule.slot_overrides[iso];
+  return TARIFFS.schedule.slots;
+}
+
+function openCheckout(){
+  if (!cartRows().length) return;
+  var days = dayList();
+  if (!state.day) state.day = days[0];
+  var rows = cartRows();
+  var c = calc(state.day);
+
+  var pkgOpts = "";
+  TARIFFS.packages.forEach(function(p){
+    pkgOpts += '<option value="' + p.id + '"' + (p.id === state.pkg ? " selected" : "") + ">" + p.id + ". " + esc(p.title) + " — " + money(p.price) + " ₽</option>";
+  });
+  var zoneOpts = "";
+  TARIFFS.zones.forEach(function(z){
+    zoneOpts += '<option value="' + z.id + '"' + (z.id === state.zone ? " selected" : "") + ">" + esc(z.title) + " (наценка " + (z.surcharge ? "+" + z.surcharge + " ₽" : "нет") + ")</option>";
+  });
+  var optHtml = "";
+  TARIFFS.options.forEach(function(o){
+    if (o.id === "office_urgent") return;
+    optHtml += '<label class="opt"><input type="checkbox" data-opt="' + o.id + '"' + (state.opt[o.id] ? " checked" : "") + ">" +
+      '<span><span class="t">' + esc(o.title) + '</span><span class="d">+' + money(o.price) + " ₽</span></span></label>";
+  });
+  var dayHtml = "";
+  days.forEach(function(d){
+    var peak = isPeak(d);
+    dayHtml += '<label class="slot' + (peak ? " peak" : "") + '"><input type="radio" name="dday" value="' + d + '"' + (d === state.day ? " checked" : "") + ">" + monthName(d) + (peak ? " · пик" : "") + "</label>";
+  });
+
+  var itemsHtml = "";
+  rows.forEach(function(r){ itemsHtml += "<li>" + esc(r.it.title) + " × " + r.qty + " — " + money(r.it.price * r.qty) + " ₽</li>"; });
+
+  var html =
+    '<div class="hint">Заказ: ' + rows.length + " поз. · " + money(c.total) + " ₽</div>" +
+    '<ul class="hint" style="padding-left:18px">' + itemsHtml + "</ul>" +
+    '<div class="field"><label>Пакет услуги</label><select id="f_pkg">' + pkgOpts + "</select></div>" +
+    '<div class="field"><label>Район</label><select id="f_zone">' + zoneOpts + "</select></div>" +
+    '<div class="field"><label>Дата доставки</label><div class="slots">' + dayHtml + "</div></div>" +
+    '<div class="field"><label>Слот</label><div class="slots" id="slotBox"></div></div>' +
+    '<div class="field"><span class="glabel">Дополнительные опции</span>' + optHtml + "</div>" +
+    '<div class="row2">' +
+      '<div class="field"><label>Имя</label><input id="f_name" placeholder="Как к вам обращаться" required></div>' +
+      '<div class="field"><label>Телефон</label><input id="f_phone" placeholder="+7 9xx xxx-xx-xx" required></div>' +
+    "</div>" +
+    '<div class="field"><label>Высота ёлки, м</label><input id="f_height" type="number" step="0.1" min="0.5" max="3.5" placeholder="например, 1,8" value="' + (state.height || "") + '"><span class="hint">Если ёлка из каталога — подставится сама. Своя ёлка: укажите высоту, надбавка считается автоматически.</span></div>' +
+    '<div class="field"><label>Адрес</label><input id="f_addr" placeholder="Улица, дом, квартира" required></div>' +
+    '<div class="field"><label>Комментарий</label><textarea id="f_comment" rows="2" placeholder="Например: своя ёлка, нужен подъём на 5 этаж"></textarea></div>' +
+    '<div id="mSum" class="badge-note"></div>' +
+    '<div id="mErr" class="err"></div>' +
+    '<div class="cta-row" style="margin-top:14px">' +
+      '<button class="btn btn-solid" id="mVk">Отправить во ВКонтакте</button>' +
+      '<button class="btn btn-gold" id="mMax">Отправить в MAX</button>' +
+      '<button class="btn btn-line" id="mCopy">Скопировать текст</button>' +
+    "</div>" +
+    '<p class="hint" style="margin-top:10px">Онлайн-оплаты нет: подтвердите заказ в мессенджере, предоплата 50 % фиксирует слот.</p>';
+
+  byId("mBody").innerHTML = html;
+  byId("modal").classList.add("on");
+  renderSlots();
+
+  Array.prototype.forEach.call(byId("mBody").querySelectorAll("input[name=dday]"), function(r){
+    r.addEventListener("change", function(){ state.day = r.value; renderSlots(); renderCart(); });
+  });
+  byId("f_pkg").addEventListener("change", function(){ state.pkg = parseInt(this.value,10); renderCart(); renderCheckoutSum(); });
+  byId("f_zone").addEventListener("change", function(){ state.zone = this.value; renderCart(); renderCheckoutSum(); });
+  byId("f_height").addEventListener("input", function(){ state.height = this.value ? parseFloat(this.value) : null; renderCart(); renderCheckoutSum(); });
+  Array.prototype.forEach.call(byId("mBody").querySelectorAll("[data-opt]"), function(cb){
+    cb.addEventListener("change", function(){ state.opt[cb.getAttribute("data-opt")] = cb.checked; renderCart(); renderCheckoutSum(); });
+  });
+  byId("mVk").addEventListener("click", function(){ submitOrder("vk"); });
+  byId("mMax").addEventListener("click", function(){ submitOrder("max"); });
+  byId("mCopy").addEventListener("click", function(){ copyOrder(); });
+  renderCheckoutSum();
+}
+
+function renderSlots(){
+  var box = byId("slotBox");
+  var slots = slotsFor(state.day);
+  if (state.slot && slots.indexOf(state.slot) < 0) state.slot = "";
+  var html = "";
+  slots.forEach(function(s){
+    html += '<label class="slot' + (isPeak(state.day) ? " peak" : "") + '"><input type="radio" name="dslot" value="' + s + '"' + (s === state.slot ? " checked" : "") + ">" + s + "</label>";
+  });
+  box.innerHTML = html;
+  Array.prototype.forEach.call(box.querySelectorAll("input[name=dslot]"), function(r){
+    r.addEventListener("change", function(){ state.slot = r.value; });
+  });
+}
+function renderCheckoutSum(){
+  var c = calc(state.day);
+  var box = byId("mSum");
+  if (!box) return;
+  var html = "";
+  c.lines.forEach(function(l){ html += '<div class="srow muted"><span>' + esc(l.t) + "</span><span>" + money(l.v) + " ₽</span></div>"; });
+  html += '<div class="srow total"><span>Итого</span><span>' + money(c.total) + " ₽</span></div>";
+  html += '<div class="srow muted"><span>Предоплата 50 %</span><span>' + money(c.prepay) + " ₽</span></div>";
+  html += '<div class="srow muted"><span>Остаток после работы</span><span>' + money(c.balance) + " ₽</span></div>";
+  box.innerHTML = html;
+}
+
+function buildMessage(){
+  var c = calc(state.day);
+  var rows = cartRows();
+  var lines = [];
+  lines.push("ЗАКАЗ: доставка и установка ёлок");
+  lines.push("Имя: " + val("f_name"));
+  lines.push("Телефон: " + val("f_phone"));
+  lines.push("Адрес: " + val("f_addr"));
+  lines.push("Район/зона: " + c.zone.title);
+  lines.push("Пакет: " + c.pkg.id + ". " + c.pkg.title);
+  lines.push("Дата и слот: " + state.day + " " + (state.slot || "уточнить"));
+  var hShown = state.height ? state.height : (function(){ var m = 0; rows.forEach(function(r){ if (r.it.tree && r.it.height_m) m = Math.max(m, r.it.height_m); }); return m || ""; })();
+  if (hShown) lines.push("Высота ёлки: " + hShown + " м");
+  lines.push("Позиции:");
+  rows.forEach(function(r){ lines.push("• " + r.it.title + " × " + r.qty + " — " + money(r.it.price * r.qty) + " ₽"); });
+  var optIds = Object.keys(state.opt).filter(function(k){ return state.opt[k]; });
+  if (optIds.length){
+    lines.push("Опции: " + optIds.map(function(oid){
+      var o = TARIFFS.options.filter(function(x){ return x.id === oid; })[0];
+      return o ? o.title : oid;
+    }).join(", "));
+  }
+  if (val("f_comment")) lines.push("Комментарий: " + val("f_comment"));
+  lines.push("");
+  lines.push("Расчёт:");
+  c.lines.forEach(function(l){ lines.push("• " + l.t + " — " + money(l.v) + " ₽"); });
+  lines.push("ИТОГО: " + money(c.total) + " ₽ (предоплата " + money(c.prepay) + " ₽, остаток " + money(c.balance) + " ₽)");
+  return lines.join("\n");
+}
+function val(id){ var e = byId(id); return e ? e.value.trim() : ""; }
+
+function submitOrder(kind){
+  var err = byId("mErr");
+  if (!val("f_name") || !val("f_phone") || !val("f_addr")){
+    err.textContent = "Заполните имя, телефон и адрес.";
+    err.classList.add("on");
+    return;
+  }
+  if (!state.slot){
+    err.textContent = "Выберите слот доставки.";
+    err.classList.add("on");
+    return;
+  }
+  err.classList.remove("on");
+  var msg = buildMessage();
+  saveLocal(msg);
+  if (kind === "vk"){
+    window.open(VK_LINK, "_blank");
+  } else {
+    window.open("https://max.ru/:share?text=" + encodeURIComponent(msg), "_blank");
+  }
+  byId("mBody").innerHTML =
+    '<div class="res on"><p><b>Заказ сформирован.</b> Скопируйте текст и отправьте в мессенджере — так быстрее всего.</p>' +
+    '<pre class="msg" id="msgBox">' + esc(msg) + "</pre>" +
+    '<div class="cta-row"><button class="btn btn-solid" id="copyBtn2">Скопировать текст</button>' +
+    '<a class="btn btn-line" href="' + VK_LINK + '" target="_blank" rel="noopener">Открыть ВКонтакте</a></div></div>';
+  byId("copyBtn2").addEventListener("click", function(){
+    copyText(byId("msgBox").textContent);
+  });
+}
+function copyOrder(){
+  var c = calc(state.day);
+  copyText(buildMessage());
+}
+function copyText(text){
+  function ok(){ toast("Скопировано — вставьте в мессенджер"); }
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(ok, function(){ fallback(); });
+  } else fallback();
+  function fallback(){
+    var ta = document.createElement("textarea");
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); ok(); } catch(e){ toast("Скопируйте текст вручную"); }
+    document.body.removeChild(ta);
+  }
+}
+function saveLocal(msg){
+  try {
+    var log = JSON.parse(localStorage.getItem("elki26_orders") || "[]");
+    log.push({ ts: new Date().toISOString(), msg: msg });
+    localStorage.setItem("elki26_orders", JSON.stringify(log.slice(-50)));
+  } catch(e){}
+}
+function toast(text){
+  var t = byId("toast");
+  t.textContent = text; t.classList.add("on");
+  setTimeout(function(){ t.classList.remove("on"); }, 2200);
+}
+
+/* ---------- статические таблицы ---------- */
+function renderTables(){
+  var pt = "";
+  TARIFFS.packages.forEach(function(p){
+    pt += "<tr><td><b>" + p.id + ". " + esc(p.title) + "</b></td><td>" + esc(p.desc) + "</td><td>" + money(p.price) + " ₽</td></tr>";
+  });
+  byId("pkgTable").innerHTML = pt;
+  var zt = "";
+  TARIFFS.zones.forEach(function(z){
+    var add = z.surcharge ? "+" + money(z.surcharge) + " ₽" : "без доплаты";
+    zt += "<tr><td><b>" + esc(z.title) + "</b></td><td>" + esc(z.districts.join(", ")) + "</td>" +
+      TARIFFS.packages.map(function(p){ return "<td>" + money(p.price + (z.surcharge||0)) + " ₽</td>"; }).join("") + "</tr>";
+  });
+  byId("zoneTable").innerHTML = zt;
+}
+
+/* ---------- init ---------- */
+catsHTML();
+renderTables();
+renderCatalog();
+renderCart();
+byId("sort").addEventListener("change", renderCatalog);
+byId("hfilter").addEventListener("change", renderCatalog);
+byId("toCheckout").addEventListener("click", openCheckout);
+byId("mClose").addEventListener("click", function(){ byId("modal").classList.remove("on"); });
+byId("modal").addEventListener("click", function(e){ if (e.target === byId("modal")) byId("modal").classList.remove("on"); });
+</script>
+</body>
+</html>
